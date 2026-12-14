@@ -1,6 +1,7 @@
-from pydantic import BaseModel, Field, field_validator, EmailStr
-from datetime import date, time
+from pydantic import BaseModel, Field, field_validator, EmailStr, ConfigDict
+from datetime import date, time, datetime
 from decimal import Decimal
+from typing import Literal
 
 class OrderProduct(BaseModel):
     product_id: int = Field(gt=0)
@@ -30,5 +31,19 @@ class OrderResponse(BaseModel):
     pickup_date: date
     pickup_time : time 
 
-    
-   
+    model_config = ConfigDict(from_attributes=True)
+
+OrderStatus = Literal[
+    "PENDING", "ACCEPTED", 'CANCELLED', "PICKED_UP"
+]
+
+class OrderStatusUpdate(BaseModel):
+    order_status : OrderStatus
+
+class AdminOrderResppnse(OrderResponse):
+    customer_id:int 
+    accepted_by : int | None
+    created_at: datetime 
+    accepted_at:datetime | None =None
+
+    model_config = ConfigDict(from_attributes=True)
