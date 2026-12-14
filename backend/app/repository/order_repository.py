@@ -25,3 +25,17 @@ def add_order(db:Session, order:Order):
 
 def add_order_details(db:Session, detail: OrderDetail):
     db.add(detail)
+
+def get_orders(db:Session, status:str|None =None):
+    statement = select(Order).order_by(Order.created_at.desc())
+
+    if status is not None:
+        statement = statement.where(Order.order_status == status)
+    return db.scalars(statement).all()
+
+def get_order_by_id(db:Session, order_id:int):
+    return db.get(Order, order_id)
+
+def get_admin_by_id(db:Session, admin_id:int):
+    from app.models.admin import Admin
+    return db.get(Admin, admin_id)
