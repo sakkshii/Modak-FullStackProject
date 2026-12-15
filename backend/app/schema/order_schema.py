@@ -40,7 +40,7 @@ OrderStatus = Literal[
 class OrderStatusUpdate(BaseModel):
     order_status : OrderStatus
 
-class AdminOrderResppnse(OrderResponse):
+class AdminOrderResponse(OrderResponse):
     customer_id:int 
     accepted_by : int | None
     created_at: datetime 
