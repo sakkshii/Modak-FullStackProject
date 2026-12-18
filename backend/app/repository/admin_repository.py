@@ -7,5 +7,5 @@ def get_admin_by_email(db:Session, email:str):
         select(Admin).where(Admin.email == email)
     )
 
-def get_admin_id(db:Session, admin_id:int):
+def get_admin_by_id(db:Session, admin_id:int):
     return db.get(Admin, admin_id)
